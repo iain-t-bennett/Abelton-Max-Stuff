@@ -27,9 +27,9 @@ class ChaosStepper {
     this.step += 1;
 
     if (this.mode === 0) {
-      const x = 1 + this.y - this.a * this.x * this.x;
-      this.y = 0.3 * this.x;
-      this.x = x;
+      const next = ChaosMaths.henonStep(this.x, this.y, this.a);
+      this.x = next.x;
+      this.y = next.y;
       // Henon x stays roughly within -1.3..1.3; guard against divergence
       if (!isFinite(this.x) || Math.abs(this.x) > 1e6) {
         this.x = 0;
@@ -38,7 +38,7 @@ class ChaosStepper {
       return Math.max(0, Math.min(1, (this.x + 1.5) / 3));
     }
 
-    this.x = this.r * this.x * (1 - this.x);
+    this.x = ChaosMaths.logisticStep(this.x, this.r);
     if (!isFinite(this.x) || this.x < 0 || this.x > 1) {
       this.x = this.x0;
     }
@@ -48,10 +48,8 @@ class ChaosStepper {
 
 // Turns a normalised value into a pitch from a scale.
 function pickScaleNote(value, rootNote, intervals, octave, range) {
-  const scaleLen = intervals.length;
-  const total = scaleLen * range;
+  const total = intervals.length * range;
   const idx = Math.max(0, Math.min(total - 1, Math.floor(value * total)));
-  const oct = Math.floor(idx / scaleLen);
-  const pitch = (1 + octave + oct) * 12 + rootNote + intervals[idx % scaleLen];
+  const pitch = ChaosMaths.scalePitch(idx, rootNote, intervals, octave);
   return Math.max(0, Math.min(127, pitch));
 }

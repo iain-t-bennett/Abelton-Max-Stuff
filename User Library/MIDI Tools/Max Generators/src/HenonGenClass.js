@@ -10,16 +10,9 @@ class HenonGen {
   }  
 
   buildScaleNotes(scale) {
-    const basePitch = (1 + this.octave) * 12;
-    return scale.scale_intervals.map(
-      (interval) => basePitch + scale.root_note + interval
+    return scale.scale_intervals.map((_, degree) =>
+      ChaosMaths.scalePitch(degree, scale.root_note, scale.scale_intervals, this.octave)
     );
-  }
-
-  henonStep(xold, yold) {
-    const x = 1 + yold - this.a * xold * xold;
-    const y = 0.3 * xold;
-    return { x, y };
   }
 
   generateNotes({ clip, scale, grid }) {
@@ -38,7 +31,7 @@ class HenonGen {
         yold = 0;
       }
 
-      const { x, y } = this.henonStep(xold, yold);
+      const { x, y } = ChaosMaths.henonStep(xold, yold, this.a);
       xold = x;
       yold = y;
 

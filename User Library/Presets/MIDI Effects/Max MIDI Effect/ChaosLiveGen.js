@@ -1,3 +1,4 @@
+include("./src/ChaosMaths.js");
 include("./src/ChaosStepClass.js");
 
 // Real-time chaotic note generator (Max MIDI Effect).

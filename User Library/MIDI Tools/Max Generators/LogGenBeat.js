@@ -1,3 +1,4 @@
+include("./src/ChaosMaths.js");
 include("./src/LogGenClass.js");
 
 
