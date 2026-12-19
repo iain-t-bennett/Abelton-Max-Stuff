@@ -11,14 +11,13 @@ class LogGenScale {
   }  
 
   buildScaleNotes(scale) {
-    const basePitch = (1 + this.octave) * 12;
-    return scale.scale_intervals.map(
-      (interval) => basePitch + scale.root_note + interval
+    return scale.scale_intervals.map((_, degree) =>
+      ChaosMaths.scalePitch(degree, scale.root_note, scale.scale_intervals, this.octave)
     );
   }
 
   logmapStep(xold) {
-    const x = this.r * xold * (1 - xold);
+    const x = ChaosMaths.logisticStep(xold, this.r);
     post(`x: ${x}\n`);
     return { x };
   }
@@ -80,7 +79,7 @@ class LogGenBeat {
   }
 
   logmapStep(xold) {
-    const x = this.r * xold * (1 - xold);
+    const x = ChaosMaths.logisticStep(xold, this.r);
     post(`x: ${x}\n`);
     return { x };
   }

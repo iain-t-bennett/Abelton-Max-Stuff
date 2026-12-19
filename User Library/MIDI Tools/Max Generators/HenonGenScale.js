@@ -1,3 +1,4 @@
+include("./src/ChaosMaths.js");
 include("./src/HenonGenClass.js");
 
 // config for the M4L patch
